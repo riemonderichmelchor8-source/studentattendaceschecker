@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Attendance System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="home" class="center"><div class="card login">
+<h2>Attendance System</h2>
+<p class="school">EULOGIO “AMANG” RODRIGUEZ<br>INSTITUTE OF SCIENCE AND TECHNOLOGY</p>
+<button class="btn p mode" onclick="go('login')">Teacher Login</button>
+<button class="btn g mode" onclick="go('scanner')">Open Scanner</button>
+</div></div>
+
+<div id="login" class="center hide">
+<form class="card login" onsubmit="doLogin(event)">
+<h2>Teacher Login</h2>
+<label>ID Number</label><input id="lid" required autocomplete="username">
+<label>Password</label><input id="lpw" type="password" required autocomplete="current-password">
+<button class="btn p" style="width:100%;margin-top:14px">Login</button>
+<p style="color:var(--mut);font-size:.75rem">Demo: TCH-001 / 1234</p>
+<a href="#" onclick="go('home');return false" style="font-size:.8rem">← Back</a>
+</form></div>
+
+<div id="app" class="shell hide"><nav class="sb" id="sb"></nav><main class="main" id="main"></main></div>
+
+<div id="scanner" class="hide">
+<div class="head">Student Attendance System</div>
+<div class="scan">
+<input id="manual" placeholder="Scan QR or type Student ID, then Enter" autocomplete="off">
+<div class="card" style="margin-top:12px;text-align:center"><div id="big" class="big">Ready</div><div id="bigsub" class="school">Scan your QR code. First scan = Time In, second scan = Time Out.</div></div>
+<div class="card" style="padding:8px"><video id="vid" playsinline muted></video><div id="camMsg" class="foot"></div></div>
+<div class="card"><div class="bar">Recent Attendance</div>
+<table><thead><tr><th>Time</th><th>Student</th><th>Type</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table></div>
+<button class="btn" onclick="go('home')">← Back</button>
+<div class="foot" id="clock"></div>
+</div></div>
+<div id="toast" class="toast hide"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
